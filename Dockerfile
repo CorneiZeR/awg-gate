@@ -25,7 +25,7 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
     go build -trimpath -ldflags "-s -w" -o /out/amneziawg-go github.com/amnezia-vpn/amneziawg-go/v3
 
 # The `awg` tool is C; it is built for the target platform, against the same musl the image runs.
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS tools-build
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS tools-build
 # The tag names the release; the commit is what is actually trusted - a moved tag fails the build.
 ARG AWG_TOOLS_REF=v3.1.20260812
 ARG AWG_TOOLS_COMMIT=ee0f0a9aa34ff0a0da4b3433b9512781cfe02843
@@ -35,7 +35,7 @@ RUN git clone --depth 1 --branch "${AWG_TOOLS_REF}" https://github.com/amnezia-v
  && make -C /awg-tools/src -j"$(nproc)" wg \
  && install -m 0755 /awg-tools/src/wg /out-awg
 
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="awg-gate" \
       org.opencontainers.image.description="An AmneziaWG access network for reaching private servers: one hub, servers as spokes, access per person" \
