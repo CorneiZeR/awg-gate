@@ -10,7 +10,7 @@ require (
 )
 
 require (
-	github.com/amnezia-vpn/amneziawg-go/v3 v3.1.20261116 // indirect
+	github.com/amnezia-vpn/amneziawg-go/v3 v3.1.20261221 // indirect
 	golang.org/x/crypto v0.59.0 // indirect
 	golang.org/x/mod v0.43.0 // indirect
 	golang.org/x/net v0.63.0 // indirect
